@@ -7,8 +7,8 @@ title: "TunnelApp: Geomechanical Tunnel Classification & Empirical Design Suite"
 version: "1.0.0"
 # date-released: YYYY-MM-DD  # Requires confirmation (no public release tag date finalized yet)
 # license: "Apache-2.0"      # Requires confirmation (no LICENSE file committed yet; see README.md)
-repository-code: "https://github.com/saeedjmza/Tunnel-application"
-url: "https://github.com/saeedjmza/Tunnel-application"
+repository-code: "https://github.com/saeedjmza/Rock-Tunneling-Suite"
+url: "https://github.com/saeedjmza/Rock-Tunneling-Suite"
 abstract: >-
   An offline-capable, bilingual (English/Persian) geotechnical engineering
   software suite implementing empirical tunnel rock mass classification

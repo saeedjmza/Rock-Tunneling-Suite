@@ -30,7 +30,7 @@
 
 ## ۲. اجرای نسخه قابل‌حمل ویندوز (Portable EXE)
 
-1. فایل `Tunnelapp1.0-Portable.exe` (یا `release/Tunnelapp1.0.exe`) را از [GitHub Releases](https://github.com/saeedjmza/Tunnel-application/releases/latest) یا مخزن پروژه دریافت کنید.
+1. فایل `Tunnelapp1.0-Portable.exe` (یا `release/Tunnelapp1.0.exe`) را از [GitHub Releases](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest) یا مخزن پروژه دریافت کنید.
 2. **نکته استخراج:** فایل را در یک پوشه دارای دسترسی نوشتن (مانند درایو `D:\TunnelApp\` یا دسکتاپ) قرار دهید و از قرار دادن مستقیم آن در `C:\Program Files\` بدون دسترسی مدیر خودداری کنید.
    - *توجه:* اگر پوشه کنار فایل EXE قابل نوشتن نباشد، کلاس `ResolvePortableDataDirectory` در `scripts/TunnelappLauncher.cs` به‌طور خودکار مسیر `%LocalAppData%\Tunnelapp1.0\TunnelappData\` را جایگزین می‌کند.
 3. برای اجرای برنامه در پنجره مستقل دسکتاپ، روی فایل EXE دوبار کلیک کنید.
@@ -55,8 +55,8 @@
 
 ### توسعه و ساخت نسخه وب استاندارد
 ```bash
-git clone https://github.com/saeedjmza/Tunnel-application.git
-cd Tunnel-application
+git clone https://github.com/saeedjmza/Rock-Tunneling-Suite.git
+cd Rock-Tunneling-Suite
 npm install
 npm run dev       # اجرای سرور توسعه در آدرس http://localhost:3000
 npm run lint      # بررسی خطاهای تایپی TypeScript (tsc --noEmit)

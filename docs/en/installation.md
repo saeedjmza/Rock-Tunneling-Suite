@@ -53,8 +53,8 @@ If accessed over HTTPS in Chrome or Samsung Internet on Android, tap the browser
 
 ### Standard Web Development & Production Build
 ```bash
-git clone https://github.com/saeedjmza/Tunnel-application.git
-cd Tunnel-application
+git clone https://github.com/saeedjmza/Rock-Tunneling-Suite.git
+cd Rock-Tunneling-Suite
 npm install
 npm run dev       # Starts Vite development server at http://localhost:3000
 npm run lint      # Runs tsc --noEmit

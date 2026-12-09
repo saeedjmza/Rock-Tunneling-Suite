@@ -29,8 +29,8 @@ Please also read our [Code of Conduct](./CODE_OF_CONDUCT.md) before participatin
 - Git
 
 ```bash
-git clone https://github.com/saeedjmza/Tunnel-application.git
-cd Tunnel-application
+git clone https://github.com/saeedjmza/Rock-Tunneling-Suite.git
+cd Rock-Tunneling-Suite
 npm install
 npm run dev
 ```

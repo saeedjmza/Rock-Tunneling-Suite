@@ -9,7 +9,6 @@ import {
   Layers,
   Sparkles,
   Tag,
-  Download,
 } from 'lucide-react';
 import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL } from '../config/appLinks';
 
@@ -78,28 +77,6 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
               releasesUrl: APP_GITHUB_RELEASES_URL,
             }}
           />
-
-          {/* Download Standalone Reusable Component */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-indigo-950/35 border border-indigo-500/30">
-            <div className="min-w-0">
-              <div className="font-bold text-indigo-200 text-xs">
-                {isFa ? 'کامپوننت مستقل مشخصات توسعه‌دهنده (React + TypeScript)' : 'Modular Developer Profile Component (.tsx)'}
-              </div>
-              <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
-                {isFa
-                  ? 'فایل مستقل بدون وابستگی داخلی — قابل انتقال مستقیم به سایر پروژه‌های React + Tailwind.'
-                  : 'Zero internal dependencies — drop directly into any React + Tailwind + lucide-react project.'}
-              </p>
-            </div>
-            <a
-              href="./DeveloperProfileSection.tsx"
-              download="DeveloperProfileSection.tsx"
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] shadow-md shadow-indigo-600/25 transition-colors shrink-0"
-            >
-              <Download className="w-3.5 h-3.5 shrink-0" />
-              <span>{isFa ? 'دانلود فایل کامپوننت (.tsx)' : 'Download .tsx'}</span>
-            </a>
-          </div>
 
           {/* Software Scope & Capabilities */}
           <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">

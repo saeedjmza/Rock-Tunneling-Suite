@@ -144,8 +144,8 @@ export const DEFAULT_DEVELOPER_PROFILE: DeveloperProfileData = {
 };
 
 export const DEFAULT_DEVELOPER_GITHUB: DeveloperGitHubData = {
-  repoUrl: 'https://github.com/saeedjmza/Tunnel-application',
-  releasesUrl: 'https://github.com/saeedjmza/Tunnel-application/releases/latest',
+  repoUrl: 'https://github.com/saeedjmza/Rock-Tunneling-Suite',
+  releasesUrl: 'https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest',
   badgeText: {
     fa: 'نسخه‌های جدید APK / EXE',
     en: 'APK / EXE Releases',

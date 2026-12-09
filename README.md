@@ -96,14 +96,16 @@ All features listed below have been directly verified in the application source 
 
 ## Screenshots
 
-> **Note:** Official UI screenshots have not yet been committed to the repository. Placeholders are reserved below prior to publishing the first GitHub Release.
-
-| View | Preview |
+| Module | Preview |
 | :--- | :--- |
-| **Desktop Workbench & Classification (EN / FA)** | `<!-- TODO: Add screenshot docs/images/workbench-desktop.png -->` *(Placeholder — screenshot not yet available)* |
-| **Bieniawski & Barton Stand-up Time Charts** | `<!-- TODO: Add screenshot docs/images/standup-charts.png -->` *(Placeholder — screenshot not yet available)* |
-| **Support Design & Rock Load Comparison** | `<!-- TODO: Add screenshot docs/images/support-rockload.png -->` *(Placeholder — screenshot not yet available)* |
-| **Official A4 Report & Mobile Android View** | `<!-- TODO: Add screenshot docs/images/report-mobile.png -->` *(Placeholder — screenshot not yet available)* |
+| **Interactive Workbench (Desktop EN)** | ![TunnelApp Workbench Desktop](./docs/images/workbench-desktop.png) |
+| **Hoek–Brown GSI & Classification** | ![Hoek-Brown GSI Classification](./docs/images/classification-gsi.png) |
+| **Franklin (1971) Excavability Chart** | ![Franklin Excavability Chart](./docs/images/excavability-franklin.png) |
+| **Bieniawski & Barton Stand-up Time** | ![Bieniawski and Barton Stand-up Time Charts](./docs/images/standup-charts.png) |
+| **Barton Q-System Support Chart (`Sfr`)** | ![Barton Q Support Chart](./docs/images/support-barton.png) |
+| **Rock Load & Opening Stress Comparison** | ![Rock Load Comparison](./docs/images/rockload-comparison.png) |
+| **Official A4 Report & Export Bar** | ![Official A4 Engineering Report](./docs/images/report-official-a4.png) |
+| **Android Touch Mobile View** | <img src="./docs/images/mobile-android.png" alt="Android Mobile View" width="320" /> |
 
 ---
 
@@ -134,8 +136,8 @@ Detailed instructions for Windows Portable, Android APK, and developer builds ar
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/saeedjmza/Tunnel-application.git
-cd Tunnel-application
+git clone https://github.com/saeedjmza/Rock-Tunneling-Suite.git
+cd Rock-Tunneling-Suite
 
 # 2. Install dependencies
 npm install
@@ -227,7 +229,7 @@ Planned milestones (unimplemented until verified in future commits):
 1. Execute engineering benchmark validation suite (`validation/validation-plan.md`) and publish verified comparison reports.
 2. Add automated unit tests (e.g., Vitest) covering all calculation modules in `src/utils/`.
 3. Resolve documented calculation discrepancies/simplifications (passing user `mi` and `dFactor` into `calculateHoekCriticalSupportPressure`, depth-dependent $\sigma'_{3,\max}$ option in Hoek–Brown Mohr–Coulomb fitting, unifying bolt length $L$ formulation).
-4. Add Persian font embedding for native vector PDF export fallback and capture official screenshots for documentation.
+4. Add Persian font embedding for native vector PDF export fallback.
 5. Finalize open-source `LICENSE` selection and publish signed GitHub `v1.0.0` release assets.
 
 ---
@@ -250,8 +252,8 @@ Contributions from geotechnical engineers, rock mechanics researchers, and softw
 
 ## Downloads & Releases
 
-- **Source Repository:** [https://github.com/saeedjmza/Tunnel-application]([https://github.com/saeedjmza/Tunnel-application](https://github.com/saeedjmza/Rock-Tunneling-Suite)
-- **Releases Page (Windows Portable EXE & Android APK):** [https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/tag/Tunneling) *(Release binaries require maintainer publication on GitHub)*
+- **Source Repository:** [https://github.com/saeedjmza/Rock-Tunneling-Suite](https://github.com/saeedjmza/Rock-Tunneling-Suite)
+- **Releases Page (Windows Portable EXE & Android APK):** [https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/tag/Tunneling](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/tag/Tunneling)
 
 ---
 

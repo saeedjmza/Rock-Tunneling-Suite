@@ -86,14 +86,16 @@
 
 ## تصاویر محیط نرم‌افزار
 
-> **یادداشت:** تصاویر رسمی محیط برنامه هنوز در مخزن بارگذاری نشده‌اند. جایگاه‌های زیر برای افزودن تصاویر پیش از انتشار رسمی در نظر گرفته شده‌اند.
-
-| بخش | پیش‌نمایش |
+| بخش | پیش‌نمایش (نسخه انگلیسی نرم‌افزار) |
 | :--- | :--- |
-| **میز کار و طبقه‌بندی مهندسی (فارسی / انگلیسی)** | `<!-- TODO: Add screenshot -->` *(جایگاه تصویر — هنوز آماده نشده است)* |
-| **نمودارهای زمان خودایستایی بینیاوسکی و بارتون** | `<!-- TODO: Add screenshot -->` *(جایگاه تصویر — هنوز آماده نشده است)* |
-| **طراحی سیستم نگهداری و مقایسه بار سنگ** | `<!-- TODO: Add screenshot -->` *(جایگاه تصویر — هنوز آماده نشده است)* |
-| **گزارش رسمی A4 و نسخه موبایل اندروید** | `<!-- TODO: Add screenshot -->` *(جایگاه تصویر — هنوز آماده نشده است)* |
+| **میز کار تعاملی مهندسی (Desktop Workbench)** | ![میز کار تعاملی](./docs/images/workbench-desktop.png) |
+| **طبقه‌بندی سنگ و نمودار GSI هوک-براون** | ![طبقه‌بندی GSI](./docs/images/classification-gsi.png) |
+| **نمودار قابلیت حفاری فرانکلین (Franklin 1971)** | ![قابلیت حفاری فرانکلین](./docs/images/excavability-franklin.png) |
+| **نمودارهای زمان خودایستایی بینیاوسکی و بارتون** | ![زمان خودایستایی](./docs/images/standup-charts.png) |
+| **نمودار سیستم نگهداری بارتون (Q-System Sfr)** | ![طرح سیستم نگهداری بارتون](./docs/images/support-barton.png) |
+| **مقایسه جامع بار سنگ و تنش جدار** | ![مقایسه بار سنگ](./docs/images/rockload-comparison.png) |
+| **سند رسمی A4 و نوار صدور گزارش (Word / PDF)** | ![گزارش رسمی A4](./docs/images/report-official-a4.png) |
+| **نمای لمسی نسخه موبایل اندروید** | <img src="./docs/images/mobile-android.png" alt="نسخه موبایل اندروید" width="320" /> |
 
 ---
 
@@ -111,20 +113,20 @@
 راهنمای کامل نصب در ویندوز، اندروید و اجرای سورس‌کد در **[`docs/fa/installation.md`](./docs/fa/installation.md)** قرار دارد.
 
 ### روش ۱: نسخه قابل‌حمل ویندوز (Windows 10 / 11 — کاربران نهایی)
-1. فایل `Tunnelapp1.0-Portable.exe` (یا `Tunnelapp1.0.exe`) را از صفحه [Releases گیت‌هاب](https://github.com/saeedjmza/Tunnel-application/releases/latest) دریافت کنید (یا از مسیر `release/Tunnelapp1.0.exe` بردارید).
+1. فایل `Tunnelapp1.0-Portable.exe` (یا `Tunnelapp1.0.exe`) را از صفحه [Releases گیت‌هاب](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest) دریافت کنید (یا از مسیر `release/Tunnelapp1.0.exe` بردارید).
 2. فایل را در یک پوشه با مجوز نوشتن قرار دهید تا پوشه `TunnelappData\` برای ذخیره خودکار تنظیمات و سناریوها ایجاد شود.
 3. برای اجرا دوبار کلیک کنید؛ بدون نیاز به نصب و بدون نیاز به اینترنت.
 
 ### روش ۲: فایل نصب اندروید (APK)
-1. فایل `Tunnelapp1.0-armv8.apk` را از [Releases گیت‌هاب](https://github.com/saeedjmza/Tunnel-application/releases/latest) (یا `release/Tunnelapp1.0-armv8.apk`) دریافت کنید.
+1. فایل `Tunnelapp1.0-armv8.apk` را از [Releases گیت‌هاب](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest) (یا `release/Tunnelapp1.0-armv8.apk`) دریافت کنید.
 2. مجوز نصب از منابع معتبر را تایید کرده و برنامه را روی گوشی (`arm64-v8a`) نصب نمایید.
 
 ### روش ۳: اجرا و ساخت از سورس‌کد (توسعه‌دهندگان)
 **پیش‌نیازها:** Node.js (نسخه 20 یا بالاتر) و `npm`.
 
 ```bash
-git clone https://github.com/saeedjmza/Tunnel-application.git
-cd Tunnel-application
+git clone https://github.com/saeedjmza/Rock-Tunneling-Suite.git
+cd Rock-Tunneling-Suite
 npm install
 npm run dev      # اجرای محیط توسعه روی پورت 3000
 npm run lint     # بررسی خطاهای TypeScript (tsc --noEmit)
@@ -196,7 +198,7 @@ npm run build    # ساخت بسته تولیدی و بسته‌بندی دار�
 1. اجرای آزمون‌های مرجع مهندسی مطابق [`validation/validation-plan.md`](./validation/validation-plan.md) و ثبت نتایج تاییدشده.
 2. افزودن تست‌های خودکار واحد برای تمامی توابع محاسباتی در `src/utils/`.
 3. اصلاح موارد ساده‌سازی شناخته‌شده (از جمله ارسال `mi` و `dFactor` کاربر به `calculateHoekCriticalSupportPressure` و همسان‌سازی فرمول طول بولت).
-4. پشتیبانی فونت فارسی در خروجی وکتوری جایگزین PDF و افزودن تصاویر رسمی نرم‌افزار به مستندات.
+4. پشتیبانی فونت فارسی در خروجی وکتوری جایگزین PDF.
 5. انتخاب و ثبت نهایی فایل `LICENSE` و انتشار رسمی نسخه `v1.0.0` در GitHub Releases.
 
 ---
@@ -219,8 +221,8 @@ npm run build    # ساخت بسته تولیدی و بسته‌بندی دار�
 
 ## دریافت نسخه‌های انتشار و دانلود
 
-- **مخزن سورس‌کد GitHub:** [https://github.com/saeedjmza/Tunnel-application](https://github.com/saeedjmza/Tunnel-application)
-- **صفحه انتشار (Windows EXE و Android APK):** [https://github.com/saeedjmza/Tunnel-application/releases/latest](https://github.com/saeedjmza/Tunnel-application/releases/latest) *(در انتظار انتشار رسمی توسط نگهدارنده مخزن)*
+- **مخزن سورس‌کد GitHub:** [https://github.com/saeedjmza/Rock-Tunneling-Suite](https://github.com/saeedjmza/Rock-Tunneling-Suite)
+- **صفحه انتشار (Windows EXE و Android APK):** [https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest) *(در انتظار انتشار رسمی توسط نگهدارنده مخزن)*
 
 ---
 

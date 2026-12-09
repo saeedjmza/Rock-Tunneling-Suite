@@ -40,7 +40,7 @@
 ---
 
 ### روش ۳: ساخت خودکار ابری با GitHub Actions
-اگر ریپازیتوری را روی گیت‌هاب قرار دهید، ورک‌فلو خودکار موجود در مسیر `.github/workflows/build-all.yml` به صورت رایگان روی سرورهای خارجی گیت‌هاب با سرعت گیگابیت، فایل‌های پروژه را بیلد کرده و در قالب فایل آماده برای دانلود در اختیارتان می‌گذارد.
+مخزن رسمی پروژه روی گیت‌هاب در آدرس **[`https://github.com/saeedjmza/Rock-Tunneling-Suite`](https://github.com/saeedjmza/Rock-Tunneling-Suite)** قرار دارد و ورک‌فلو خودکار موجود در مسیر `.github/workflows/build-all.yml` فایل‌های پروژه را بیلد کرده و در صفحه **[Releases](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest)** در اختیار شما قرار می‌دهد.
 
 ---
 

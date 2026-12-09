@@ -33,4 +33,4 @@
 ---
 
 ### ☁️ روش ۴: دریافت فایل EXE آماده از طریق GitHub Actions (ابری و رایگان)
-اگر سورس‌کد پروژه را در حساب GitHub خود قرار دهید، فایل ورک‌فلو `.github/workflows/build-all.yml` به طور خودکار با اتصال فوق‌سریع گیگابیت سرورهای مایکروسافت، فایل نصبی EXE و بسته وب را می‌سازد و در بخش **Actions / Releases** برای دانلود مستقیم در اختیارتان می‌گذارد.
+در مخزن رسمی پروژه در گیت‌هاب (**[`https://github.com/saeedjmza/Rock-Tunneling-Suite`](https://github.com/saeedjmza/Rock-Tunneling-Suite)**)، فایل ورک‌فلو `.github/workflows/build-all.yml` فایل نصبی/اجرایی EXE و بسته وب را می‌سازد و می‌توانید آخرین نسخه‌ها را از بخش **[Releases](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/latest)** دریافت کنید.
