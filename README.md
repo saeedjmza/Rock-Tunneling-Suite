@@ -121,12 +121,12 @@ All features listed below have been directly verified in the application source 
 Detailed instructions for Windows Portable, Android APK, and developer builds are available in **[`docs/en/installation.md`](./docs/en/installation.md)** (Persian: **[`docs/fa/installation.md`](./docs/fa/installation.md)**).
 
 ### Option A: Windows Portable Executable (End Users — Windows 10 / 11)
-1. Download `Tunnelapp1.0-Portable.exe` (or `Tunnelapp1.0.exe`) from the [GitHub Releases](https://github.com/saeedjmza/Tunnel-application/releases/latest) page (or locate `release/Tunnelapp1.0.exe` in the repository).
+1. Download `Tunnelapp1.0-Portable.exe` (or `Tunnelapp1.0.exe`) from the [GitHub Releases](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/tag/Tunneling) page (or locate `release/Tunnelapp1.0.exe` in the repository).
 2. Place the executable in a writable folder (so `TunnelappData\` can store your local scenarios beside the executable).
 3. Double-click to launch in a standalone desktop window—no installation or internet connection required.
 
 ### Option B: Android APK (End Users)
-1. Download `Tunnelapp1.0-armv8.apk` from [GitHub Releases](https://github.com/saeedjmza/Tunnel-application/releases/latest) (or `release/Tunnelapp1.0-armv8.apk`).
+1. Download `Tunnelapp1.0-armv8.apk` from [GitHub Releases](https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/tag/Tunneling) (or `release/Tunnelapp1.0-armv8.apk`).
 2. Enable installation from trusted unknown sources when prompted and install on your Android (`arm64-v8a`) device.
 
 ### Option C: Run from Source (Developers)
@@ -250,8 +250,8 @@ Contributions from geotechnical engineers, rock mechanics researchers, and softw
 
 ## Downloads & Releases
 
-- **Source Repository:** [https://github.com/saeedjmza/Tunnel-application](https://github.com/saeedjmza/Tunnel-application)
-- **Releases Page (Windows Portable EXE & Android APK):** [https://github.com/saeedjmza/Tunnel-application/releases/latest](https://github.com/saeedjmza/Tunnel-application/releases/latest) *(Release binaries require maintainer publication on GitHub)*
+- **Source Repository:** [https://github.com/saeedjmza/Tunnel-application]([https://github.com/saeedjmza/Tunnel-application](https://github.com/saeedjmza/Rock-Tunneling-Suite)
+- **Releases Page (Windows Portable EXE & Android APK):** [https://github.com/saeedjmza/Rock-Tunneling-Suite/releases/tag/Tunneling) *(Release binaries require maintainer publication on GitHub)*
 
 ---
 
