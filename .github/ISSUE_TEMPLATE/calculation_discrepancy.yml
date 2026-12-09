@@ -1,0 +1,52 @@
+name: Engineering Calculation Discrepancy
+description: Report a geotechnical formula error, unit mismatch, chart boundary deviation, or empirical table discrepancy.
+title: "[Calc Discrepancy]: "
+labels: ["calculation-discrepancy", "geotechnical-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing the engineering calculations carefully!
+        Please check `docs/en/calculation-method.md` and `docs/en/limitations.md` first to see if a simplification is already documented.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Engineering Module
+      options:
+        - Bieniawski RMR89 & Stand-up Time (src/utils/rmrCalculation.ts)
+        - Barton Q-System & Support Chart (src/utils/qCalculation.ts)
+        - GSI & Hoek-Brown Parameters (src/utils/gsiCalculation.ts)
+        - Excavability & Rippability (src/utils/excavabilityCalculation.ts)
+        - Support Design - RQD / Russo / GSI Squeezing (src/utils/supportCalculation.ts)
+        - Rock Load & Kirsch/Hoek Stresses (src/utils/rockLoadCalculation.ts)
+        - Groundwater & Consistency Validation (src/utils/waterConditions.ts / consistencyValidation.ts)
+        - Report Values Mismatch (src/components/report/)
+    validations:
+      required: true
+
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Exact Input Parameters & Units
+      description: List every input parameter (e.g., Span, Depth, RMR, Q, GSI, UCS, RQD, gamma, K0, mi, D, ESR).
+      placeholder: "Span = 8.0 m, Depth = 250 m, RMR = 50, Q = 4.0, GSI = 55, UCS = 65 MPa..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: comparison
+    attributes:
+      label: TunnelApp Output vs. Reference Expected Output
+      description: Show the exact number/category produced by TunnelApp versus your hand calculation or published reference.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: Authoritative Literature Citation
+      description: Provide full author, year, publication title, and exact equation/table/figure number.
+      placeholder: "e.g., Hoek, Carranza-Torres & Corkum (2002), Eq. (5) / Fig. 2"
+    validations:
+      required: true

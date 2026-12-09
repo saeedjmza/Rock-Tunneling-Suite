@@ -1,0 +1,73 @@
+name: Bug Report
+description: Report a software bug, UI layout issue, file import/export problem, or Windows/Android packaging failure.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use this form for **software defects** (UI, crashes, export formatting, `.stemd` files, EXE/APK startup).
+        If you found an **engineering formula or geotechnical calculation discrepancy**, please go back and select **Engineering Calculation Discrepancy** instead.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform & Runtime Environment
+      options:
+        - Windows Portable EXE (WebView2 / Fallback)
+        - Android APK (arm64-v8a)
+        - Web Browser / PWA
+        - Development Server (Vite)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Application Version
+      placeholder: "e.g., 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Active UI Language
+      options:
+        - Persian (FA / RTL)
+        - English (EN / LTR)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Clear description of what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open tab '...'
+        2. Set input parameters or load scenario '...'
+        3. Click '...'
+        4. Observe error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Screenshots / Error Messages / *.stemd Scenario (Optional)
+      description: Paste console errors or attach screenshots / a minimal `.stemd` test file if helpful.

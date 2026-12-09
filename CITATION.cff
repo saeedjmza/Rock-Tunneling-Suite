@@ -1,0 +1,40 @@
+# Citation File Format (CFF 1.2.0)
+# Note: Fields marked with "Requires confirmation" below must be verified by the repository maintainer prior to final archival/DOI minting.
+cff-version: 1.2.0
+message: "If you use this software in academic research, teaching, or engineering reports, please cite it using the metadata below (confirm pending fields before formal publication)."
+type: software
+title: "TunnelApp: Geomechanical Tunnel Classification & Empirical Design Suite"
+version: "1.0.0"
+# date-released: YYYY-MM-DD  # Requires confirmation (no public release tag date finalized yet)
+# license: "Apache-2.0"      # Requires confirmation (no LICENSE file committed yet; see README.md)
+repository-code: "https://github.com/saeedjmza/Tunnel-application"
+url: "https://github.com/saeedjmza/Tunnel-application"
+abstract: >-
+  An offline-capable, bilingual (English/Persian) geotechnical engineering
+  software suite implementing empirical tunnel rock mass classification
+  (Bieniawski RMR89, Barton Q-System, Hoek-Brown GSI), excavability assessment
+  (Franklin, Weaver, GSI/Isaksson approximations), stand-up time estimation,
+  empirical support design (RMR Table 4, Barton NMT, Deere RQD, Russo Multiple
+  Graph, Hoek squeezing), rock load and boundary stress analysis (Terzaghi,
+  Cording, Grimstad & Barton, Hoek, Kirsch, Deere), and multi-format technical
+  reporting.
+keywords:
+  - tunnel engineering
+  - rock mechanics
+  - geomechanics
+  - RMR
+  - Q-system
+  - Geological Strength Index
+  - stand-up time
+  - tunnel support design
+  - rock load
+authors:
+  - family-names: "Jamali Zavareh"
+    given-names: "Saeed"
+    email: "s.jamali@modares.ac.ir"
+    affiliation: "Tarbiat Modares University" # Verified from src/components/DeveloperProfileSection.tsx
+    # orcid: "https://orcid.org/0000-0000-0000-0000" # Requires confirmation (not found in source code)
+contact:
+  - family-names: "Jamali Zavareh"
+    given-names: "Saeed"
+    email: "Saeed.jm.za@gmail.com"

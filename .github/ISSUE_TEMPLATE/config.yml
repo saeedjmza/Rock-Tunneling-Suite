@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Engineering Methodology & Known Limitations
+    url: https://github.com/saeedjmza/Tunnel-application/blob/main/docs/en/calculation-method.md
+    about: Review implemented equations, defaults, and documented simplifications before filing an issue.
+  - name: Engineering Validation Framework
+    url: https://github.com/saeedjmza/Tunnel-application/blob/main/validation/README.md
+    about: View the verification plan and benchmark templates.

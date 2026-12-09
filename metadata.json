@@ -1,0 +1,8 @@
+{
+  "name": "android طرح تونل بر اساس روابط تجربی",
+  "description": "برنامه تخصصی مکانیک سنگ و تونل‌سازی بر اساس روابط تجربی",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

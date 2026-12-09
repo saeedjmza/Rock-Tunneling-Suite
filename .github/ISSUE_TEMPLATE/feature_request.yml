@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest a new geotechnical method, validation benchmark, export capability, or UX improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Proposal Category
+      options:
+        - New Empirical / Analytical Calculation Method
+        - Validation Benchmark / Unit Test Suite
+        - Reporting & Export (DOCX / PDF / MD / STEMD)
+        - UI / Bilingual / Accessibility Improvement
+        - Packaging / Cross-Platform Build
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Engineering or Workflow Need
+      description: What problem does this proposal solve for geotechnical engineers or students?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Design & Literature References
+      description: Describe the expected inputs, outputs, units, and (if engineering-related) exact published references (author, year, equation/table).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution Willingness
+      options:
+        - label: I am willing to help test or submit a Pull Request for this feature.
