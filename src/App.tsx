@@ -2122,7 +2122,15 @@ export default function App() {
             </div>
 
             {/* Footer */}
-            <div className="p-3 sm:p-4 border-t border-slate-800 bg-slate-950/60 flex justify-end shrink-0">
+            <div className="p-3 sm:p-4 border-t border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row items-center justify-between gap-2.5 shrink-0">
+              <div className="text-[11px] text-slate-400 flex items-center gap-1.5 text-center sm:text-start">
+                <Scale className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <span>
+                  {isFa
+                    ? 'مجوز نرم‌افزار متن‌باز: Apache License, Version 2.0 (Apache-2.0)'
+                    : 'Open-Source License: Apache License, Version 2.0 (Apache-2.0)'}
+                </span>
+              </div>
               <button
                 onClick={() => setIsAboutOpen(false)}
                 className="w-full sm:w-auto px-5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors cursor-pointer"

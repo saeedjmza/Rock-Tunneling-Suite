@@ -45,6 +45,7 @@ import {
   MessageSquare,
   Phone,
   RefreshCw,
+  Scale,
   ShieldCheck,
   Tag,
   UserCheck,
@@ -506,6 +507,10 @@ export const DeveloperProfileSection: React.FC<DeveloperProfileSectionProps> = (
               <Tag className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>{versionDisplay}</span>
             </span>
+            <span className="inline-flex items-center gap-1 h-6 px-2.5 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[10.5px] font-bold border border-sky-500/30 shrink-0">
+              <Scale className="w-3 h-3 text-sky-400 shrink-0" />
+              <span>Apache-2.0</span>
+            </span>
             {onOpenFullDetails && (
               <button
                 type="button"
@@ -634,10 +639,14 @@ export const DeveloperProfileSection: React.FC<DeveloperProfileSectionProps> = (
             )}
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700/80 text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>{releaseDisplay}</span>
+          </span>
+          <span className="px-2.5 py-1 rounded-lg bg-sky-950/60 border border-sky-500/35 text-[11px] font-mono text-sky-300 font-semibold flex items-center gap-1.5">
+            <Scale className="w-3.5 h-3.5 text-sky-400" />
+            <span>Apache-2.0</span>
           </span>
         </div>
       </div>

@@ -6,7 +6,7 @@ type: software
 title: "TunnelApp: Geomechanical Tunnel Classification & Empirical Design Suite"
 version: "1.0.0"
 # date-released: YYYY-MM-DD  # Requires confirmation (no public release tag date finalized yet)
-# license: "Apache-2.0"      # Requires confirmation (no LICENSE file committed yet; see README.md)
+license: "Apache-2.0"
 repository-code: "https://github.com/saeedjmza/Rock-Tunneling-Suite"
 url: "https://github.com/saeedjmza/Rock-Tunneling-Suite"
 abstract: >-

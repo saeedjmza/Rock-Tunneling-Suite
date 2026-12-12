@@ -9,6 +9,7 @@ import {
   Layers,
   Sparkles,
   Tag,
+  Scale,
 } from 'lucide-react';
 import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL } from '../config/appLinks';
 
@@ -47,6 +48,10 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
                 <span className="inline-flex items-center gap-1 h-5 sm:h-6 px-2 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[10px] sm:text-[11px] font-bold border border-amber-500/40 shrink-0">
                   <Tag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
                   <span>{isFa ? 'ورژن ۱.۰' : 'Version 1.0'}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 h-5 sm:h-6 px-2 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[10px] sm:text-[11px] font-bold border border-sky-500/35 shrink-0">
+                  <Scale className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400 shrink-0" />
+                  <span>Apache-2.0</span>
                 </span>
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-400 leading-snug mt-0.5 break-words">
@@ -144,12 +149,43 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Open-Source License Card */}
+          <div className="p-3.5 rounded-xl bg-sky-950/25 border border-sky-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0 mt-0.5">
+                <Scale className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="font-bold text-sky-200 text-xs">
+                  {isFa
+                    ? 'مجوز انتشار متن‌باز: Apache License, Version 2.0'
+                    : 'Open-Source License: Apache License, Version 2.0'}
+                </div>
+                <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                  {isFa
+                    ? 'استفاده، بازنشر و توسعه آزاد این سامانه تابع شرایط مجوز Apache-2.0 (ژانویه ۲۰۰۴) است.'
+                    : 'Free to use, modify, and distribute under the terms of the Apache-2.0 License (January 2004).'}
+                </p>
+              </div>
+            </div>
+            <a
+              href={`${APP_GITHUB_REPO_URL}/blob/main/LICENSE`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/40 text-sky-200 font-mono text-[11px] font-semibold transition-colors shrink-0 text-center"
+            >
+              LICENSE (Apache-2.0)
+            </a>
+          </div>
         </div>
 
         {/* Footer */}
         <div className="p-3 sm:p-4 border-t border-slate-800 bg-slate-950/70 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
           <div className="text-[11px] text-slate-400 text-center sm:text-start leading-relaxed break-words">
-            {isFa ? 'مدیر طراحی: سعید جمالی زواره (دانشگاه تربیت مدرس) | نگارش ۱.۰' : 'Design Director: Saeed Jamali Zavareh (Tarbiat Modares University) | Version 1.0'}
+            {isFa
+              ? 'مدیر طراحی: سعید جمالی زواره (دانشگاه تربیت مدرس) | نگارش ۱.۰ | مجوز Apache-2.0'
+              : 'Design Director: Saeed Jamali Zavareh (Tarbiat Modares University) | Version 1.0 | Apache-2.0 License'}
           </div>
           <button
             onClick={onClose}

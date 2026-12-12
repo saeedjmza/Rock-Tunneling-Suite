@@ -35,4 +35,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Standalone Offline Packaging:**
   - Portable single-file Windows Desktop executable (`scripts/TunnelappLauncher.cs`) embedding compressed web assets and `Microsoft.Web.WebView2` (`1.0.4370.26`) with portable `TunnelappData\` persistence and offline build script (`build-exe.bat`).
   - Offline Android `arm64-v8a` APK packaging (`build-apk.bat`, `scripts/repack-apk.cjs`) and PWA manifest (`public/manifest.json`).
-- **Open-Source Public Release Documentation & Governance:** Added `README.md`, `README_FA.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CITATION.cff`, bilingual `docs/en/` and `docs/fa/`, `validation/` framework templates, and `.github/` issue/PR templates.
+- **Open-Source Public Release Documentation & Governance:** Added Apache License 2.0 (`LICENSE`), `README.md`, `README_FA.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CITATION.cff`, bilingual `docs/en/` and `docs/fa/`, `validation/` framework templates, and `.github/` issue/PR templates.

@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "Geomechanical Tunnel Stand-up Time and Support Assessment based on Bieniawski RMR and Barton Q-System",
   "author": "Geomechanics Engineering",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {

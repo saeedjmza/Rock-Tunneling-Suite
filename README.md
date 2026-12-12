@@ -3,7 +3,7 @@
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](./CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Windows%20EXE%20%7C%20Android%20APK-teal.svg)](#-downloads--releases)
 [![Languages](https://img.shields.io/badge/UI-English%20(LTR)%20%7C%20Persian%20(RTL)-amber.svg)](#-key-features)
-[![License](https://img.shields.io/badge/license-Pending%20Selection-lightgrey.svg)](#-license)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 
 > **Language:** English | [فارسی (Persian README)](./README_FA.md)
 
@@ -230,7 +230,7 @@ Planned milestones (unimplemented until verified in future commits):
 2. Add automated unit tests (e.g., Vitest) covering all calculation modules in `src/utils/`.
 3. Resolve documented calculation discrepancies/simplifications (passing user `mi` and `dFactor` into `calculateHoekCriticalSupportPressure`, depth-dependent $\sigma'_{3,\max}$ option in Hoek–Brown Mohr–Coulomb fitting, unifying bolt length $L$ formulation).
 4. Add Persian font embedding for native vector PDF export fallback.
-5. Finalize open-source `LICENSE` selection and publish signed GitHub `v1.0.0` release assets.
+5. Publish verified benchmark validation results and signed GitHub `v1.0.0` release assets.
 
 ---
 
@@ -242,11 +242,10 @@ Contributions from geotechnical engineers, rock mechanics researchers, and softw
 
 ## License
 
-**No open-source license file has been selected or added to the repository root yet.**
+**TunnelApp 1.0** is open-source software licensed under the **Apache License, Version 2.0** — see the [`LICENSE`](./LICENSE) file for the full text.
 
-- Existing files in `src/` contain `SPDX-License-Identifier: Apache-2.0` headers in several modules (`App.tsx`, `pdfExport.ts`, `OfficialDocumentView.tsx`), while `package.json` currently sets `"private": true` without a `"license"` field.
-- Third-party bundled components include MIT-licensed npm dependencies, Apache-2.0 TypeScript tooling, BSD-3-Clause `Microsoft.Web.WebView2` binaries (`scripts/webview2/LICENSE.txt`), and SIL Open Font License 1.1 `Vazirmatn` font (`src/assets/fonts/LICENSE`).
-- Maintainer approval is required before committing a repository-wide `LICENSE` file (`MIT`, `Apache-2.0`, or `GPL-3.0`).
+- Several source modules in `src/` include `SPDX-License-Identifier: Apache-2.0` headers, and `package.json` declares `"license": "Apache-2.0"`.
+- Bundled third-party components retain their respective open-source licenses: MIT-licensed npm dependencies, Apache-2.0 TypeScript tooling, BSD-3-Clause `Microsoft.Web.WebView2` binaries (`scripts/webview2/LICENSE.txt`), and SIL Open Font License 1.1 `Vazirmatn` font (`src/assets/fonts/LICENSE`).
 
 ---
 
