@@ -227,7 +227,7 @@ const toPersianDigits = (input: string): string =>
   input.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)] ?? d);
 
 export const DeveloperProfileSection: React.FC<DeveloperProfileSectionProps> = ({
-  lang = 'fa',
+  lang = 'en',
   variant = 'full',
   appVersion = '1.0',
   developer: developerOverride,

@@ -101,7 +101,7 @@ export const DEFAULT_TUNNEL_INPUTS: SavedTunnelInputs = {
   notes: '',
   mainTab: 'workbench',
   classificationSubTab: 'rmr',
-  lang: 'fa',
+  lang: 'en',
 };
 
 const STORAGE_KEY_MAIN = 'rock_tunnel_geotech_params_v1';

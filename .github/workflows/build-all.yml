@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Install Dependencies
         run: npm install --no-audit --no-fund
@@ -29,7 +28,7 @@ jobs:
 
       - name: Compile Native Standalone EXE
         run: |
-          mkdir release -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path release | Out-Null
           if (-not (Test-Path "build\icon.ico") -and (Test-Path "public\favicon.ico")) {
             Copy-Item "public\favicon.ico" "build\icon.ico" -Force
           }
@@ -38,6 +37,7 @@ jobs:
             $csc = "${env:SystemRoot}\Microsoft.NET\Framework\v4.0.30319\csc.exe"
           }
           & $csc /target:winexe /win32icon:build\icon.ico /resource:build\app_assets.bundle,TunnelappAssets /resource:build\webview2.bundle,WebView2Bundle /out:release\Tunnelapp1.0.exe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:scripts\webview2\Microsoft.Web.WebView2.Core.dll /r:scripts\webview2\Microsoft.Web.WebView2.WinForms.dll scripts\TunnelappLauncher.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item "release\Tunnelapp1.0.exe" "Tunnelapp1.0-Portable.exe" -Force
 
       - name: Upload Windows Standalone Artifact
@@ -49,7 +49,7 @@ jobs:
             Tunnelapp1.0-Portable.exe
 
   build-pwa-android:
-    name: Package Android WebAPK Info
+    name: Build Android APK & Web Dist
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -60,7 +60,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install and Build Web Distribution
+      - name: Install and Build Web Distribution & APK
         run: |
           npm install --no-audit --no-fund
           npm run build
@@ -68,5 +68,7 @@ jobs:
       - name: Upload Web & Android Assets
         uses: actions/upload-artifact@v4
         with:
-          name: Tunnelapp1.0-Android-PWA-Dist
-          path: dist/
+          name: Tunnelapp1.0-Android-APK-and-Dist
+          path: |
+            release/Tunnelapp1.0-armv8.apk
+            dist/

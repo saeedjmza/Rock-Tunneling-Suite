@@ -125,6 +125,11 @@ export default function App() {
   const [lang, setLang] = useState<'fa' | 'en'>(() => loadSavedInputs().lang);
   const isFa = lang === 'fa';
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isFa ? 'rtl' : 'ltr';
+  }, [lang, isFa]);
+
   // Main 2-Section Tabs: 'classification' | 'standup_time'
   const [mainTab, setMainTab] = useState<AppMainTab>(() => loadSavedInputs().mainTab);
   const [classificationSubTab, setClassificationSubTab] =
