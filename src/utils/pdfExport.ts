@@ -6,6 +6,7 @@
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas-pro';
 import type { DocxReportData } from './docxExport';
+import { APP_VERSION } from '../config/appLinks';
 import {
   downloadBlobFile,
   isAndroidApkWebView,
@@ -63,7 +64,7 @@ function createStructuredNativePdfDoc(data: DocxReportData): jsPDF {
     // Bottom footer
     doc.setDrawColor(203, 213, 225);
     doc.line(margin, pageHeight - 12, pageWidth - margin, pageHeight - 12);
-    doc.text('Empirical Rock Mass Classification & Tunnel Design v1.0 | Eng. Saeed Jamali Zavareh', margin, pageHeight - 8);
+    doc.text(`Empirical Rock Mass Classification & Tunnel Design v${APP_VERSION} | Eng. Saeed Jamali Zavareh`, margin, pageHeight - 8);
   };
 
   drawHeaderFooter();
@@ -272,7 +273,7 @@ function createStructuredNativePdfDoc(data: DocxReportData): jsPDF {
   doc.setFontSize(8);
   doc.setTextColor(71, 85, 105);
   doc.text('Lead Geomechanical Designer: Saeed Jamali Zavareh (Ph.D. in Rock Mechanics)', margin + 4, y + 12);
-  doc.text('Calculation Engine: Empirical Tunnel Design Suite v1.0 (RMR89, Barton Q, GSI, Terzaghi)', margin + 4, y + 17);
+  doc.text(`Calculation Engine: Empirical Tunnel Design Suite v${APP_VERSION} (RMR89, Barton Q, GSI, Terzaghi)`, margin + 4, y + 17);
   doc.text(`Official Export Date: ${data.reportDateStr || new Date().toLocaleDateString()}`, margin + contentWidth - 55, y + 17);
 
   return doc;

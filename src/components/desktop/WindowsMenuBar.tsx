@@ -46,7 +46,7 @@ import {
 } from 'lucide-react';
 import { ProjectScenario, AppMainTab } from '../../types';
 import { AppLogo } from '../common/AppLogo';
-import { APP_GITHUB_RELEASES_URL } from '../../config/appLinks';
+import { APP_GITHUB_RELEASES_URL, getVersionLabel } from '../../config/appLinks';
 
 export interface WindowsMenuBarProps {
   isFa: boolean;
@@ -212,7 +212,7 @@ export const WindowsMenuBar: React.FC<WindowsMenuBarProps> = ({
                 {isFa ? 'طرح تجربی تونل' : 'Empirical Tunnel Suite'}
               </span>
               <span className="px-1.5 py-0.2 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-[10px] font-bold shrink-0">
-                {isFa ? 'ورژن ۱.۰' : 'v1.0'}
+                {getVersionLabel(isFa, 'short')}
               </span>
               {activeFileName && (
                 <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-[10.5px] font-bold shrink-0 flex items-center gap-1 max-w-[150px] truncate" title={activeFileName}>

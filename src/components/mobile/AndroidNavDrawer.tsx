@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 import { AppLogo } from '../common/AppLogo';
 import { AppMainTab, ProjectScenario } from '../../types';
-import { APP_GITHUB_RELEASES_URL } from '../../config/appLinks';
+import { APP_GITHUB_RELEASES_URL, APP_VERSION } from '../../config/appLinks';
 
 export interface AndroidNavDrawerProps {
   isOpen: boolean;
@@ -125,7 +125,7 @@ export const AndroidNavDrawer: React.FC<AndroidNavDrawerProps> = ({
                     TunnelApp
                   </span>
                   <span className="text-[10px] font-mono text-emerald-400 font-semibold">
-                    v1.0
+                    v{APP_VERSION}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400 truncate">

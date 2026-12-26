@@ -96,6 +96,14 @@ All features listed below have been directly verified in the application source 
 
 ## Screenshots
 
+### Windows Desktop & Android Mobile Editions (`v1.0.0`)
+
+| Windows Desktop Edition (`Portable EXE`) | Android Mobile Edition (`ARMv8 APK`) |
+| :---: | :---: |
+| <img src="./docs/images/windows-edition.png" alt="TunnelApp Windows Desktop Edition" width="600" /> | <img src="./docs/images/android-edition.png" alt="TunnelApp Android Mobile Edition" width="230" /> |
+
+### Modules & Technical Charts
+
 | Module | Preview |
 | :--- | :--- |
 | **Interactive Workbench (Desktop EN)** | ![TunnelApp Workbench Desktop](./docs/images/workbench-desktop.png) |
@@ -105,7 +113,7 @@ All features listed below have been directly verified in the application source 
 | **Barton Q-System Support Chart (`Sfr`)** | ![Barton Q Support Chart](./docs/images/support-barton.png) |
 | **Rock Load & Opening Stress Comparison** | ![Rock Load Comparison](./docs/images/rockload-comparison.png) |
 | **Official A4 Report & Export Bar** | ![Official A4 Engineering Report](./docs/images/report-official-a4.png) |
-| **Android Touch Mobile View** | <img src="./docs/images/mobile-android.png" alt="Android Mobile View" width="320" /> |
+| **Android Stand-up Time Mobile View** | <img src="./docs/images/mobile-android.png" alt="Android Mobile View" width="320" /> |
 
 ---
 

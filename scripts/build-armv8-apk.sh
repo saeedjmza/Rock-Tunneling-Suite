@@ -3,7 +3,7 @@ set -e
 
 echo "======================================================================"
 echo "   Building Standalone Android APK (ARMv8 / arm64-v8a Architecture)   "
-echo "   Package: ir.faradid.tunnelapp (Tunnelapp 1.0)                      "
+echo "   Package: ir.zavareh.tunnelapp (Tunnelapp 1.0)                      "
 echo "======================================================================"
 
 APP_ROOT="/app/applet"
@@ -19,7 +19,7 @@ cd "$BUILD_DIR"
 rm -rf *
 
 echo "[1/8] Setting up Android directory layout..."
-mkdir -p src/ir/faradid/tunnelapp
+mkdir -p src/ir/zavareh/tunnelapp
 mkdir -p res/drawable res/values
 mkdir -p assets/www
 mkdir -p lib/arm64-v8a
@@ -57,7 +57,7 @@ EOF
 cat <<'EOF' > AndroidManifest.xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="ir.faradid.tunnelapp"
+    package="ir.zavareh.tunnelapp"
     android:versionCode="100"
     android:versionName="1.0.0">
 
@@ -112,8 +112,8 @@ aarch64-linux-gnu-gcc -shared -fPIC -O2 -s libtunnel_armv8.c -o lib/arm64-v8a/li
 file lib/arm64-v8a/libtunnel_armv8.so
 
 echo "[5/8] Creating and compiling Java MainActivity with offline asset interceptor..."
-cat <<'EOF' > src/ir/faradid/tunnelapp/MainActivity.java
-package ir.faradid.tunnelapp;
+cat <<'EOF' > src/ir/zavareh/tunnelapp/MainActivity.java
+package ir.zavareh.tunnelapp;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -365,7 +365,7 @@ echo "[6/8] Compiling Java code to Dalvik DEX bytecode..."
 javac -source 1.8 -target 1.8 \
     -bootclasspath /usr/lib/android-sdk/platforms/android-23/android.jar \
     -d obj \
-    src/ir/faradid/tunnelapp/MainActivity.java
+    src/ir/zavareh/tunnelapp/MainActivity.java
 
 dx --dex --output=bin/classes.dex obj
 

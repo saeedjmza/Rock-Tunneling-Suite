@@ -1,3 +1,4 @@
+import { APP_VERSION, toPersianDigits } from '../config/appLinks';
 import {
   Document,
   Packer,
@@ -892,8 +893,8 @@ export async function generateDocxBlob(data: DocxReportData): Promise<Blob> {
         children: [
           new TextRun({
             text: isFa
-              ? 'نرم افزار طبقه بندی مهندسی سنگ و طراحی تونل بر اساس روش های تجربی، ورژن 1.0 توسعه دهنده سعید جمالی زواره'
-              : 'Empirical Rock Mass Classification & Tunnel Design Software, Version 1.0 | Developer: Saeed Jamali Zavareh',
+              ? `نرم افزار طبقه بندی مهندسی سنگ و طراحی تونل بر اساس روش های تجربی، ورژن ${toPersianDigits(APP_VERSION)} توسعه دهنده سعید جمالی زواره`
+              : `Empirical Rock Mass Classification & Tunnel Design Software, Version ${APP_VERSION} | Developer: Saeed Jamali Zavareh`,
             size: 17,
             color: '475569',
             italics: true,

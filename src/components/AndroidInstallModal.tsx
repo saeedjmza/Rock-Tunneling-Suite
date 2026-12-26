@@ -19,7 +19,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
-import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL } from '../config/appLinks';
+import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL, APP_VERSION } from '../config/appLinks';
 
 interface AndroidInstallModalProps {
   isOpen: boolean;
@@ -101,7 +101,7 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({ isOpen
               <h3 className="text-sm sm:text-base font-bold text-slate-100 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span>{isFa ? 'نصب برنامه TunnelApp روی گوشی اندروید' : 'TunnelApp - Android Installation Guide'}</span>
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono shrink-0">
-                  TunnelApp v1.0
+                  TunnelApp v{APP_VERSION}
                 </span>
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-400 leading-snug mt-0.5">
@@ -341,7 +341,7 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({ isOpen
                       {isFa ? '۱۰۰٪ آفلاین' : '100% Offline'}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 text-[10px] font-bold">
-                      v1.0.0
+                      v{APP_VERSION}
                     </span>
                   </div>
                 </div>

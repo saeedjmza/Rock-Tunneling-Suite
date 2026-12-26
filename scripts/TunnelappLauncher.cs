@@ -33,6 +33,31 @@ namespace Tunnelapp
             new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
 
         private static string _portableDataDir;
+        internal static readonly string AppVersion = ResolveAppVersion();
+
+        private static string ResolveAppVersion()
+        {
+            try
+            {
+                Assembly asm = Assembly.GetExecutingAssembly();
+                object[] attrs = asm.GetCustomAttributes(typeof(AssemblyInformationalVersionAttribute), false);
+                if (attrs != null && attrs.Length > 0)
+                {
+                    string infoVer = ((AssemblyInformationalVersionAttribute)attrs[0]).InformationalVersion;
+                    if (!string.IsNullOrEmpty(infoVer))
+                    {
+                        return infoVer.Trim();
+                    }
+                }
+                Version v = asm.GetName().Version;
+                if (v != null)
+                {
+                    return string.Format("{0}.{1}.{2}", v.Major, v.Minor, v.Build);
+                }
+            }
+            catch { }
+            return "1.0.0";
+        }
 
         [DllImport("user32.dll", EntryPoint = "MessageBoxW", CharSet = CharSet.Unicode)]
         private static extern int ShowNativeBox(IntPtr hWnd, string text, string caption, uint type);
@@ -99,8 +124,8 @@ namespace Tunnelapp
             if (!loaded || !_memoryFiles.ContainsKey("index.html"))
             {
                 ShowError(
-                    "Application assets could not be extracted from the executable.\n\nPlease ensure Tunnelapp1.0.exe is intact and not corrupted.",
-                    "Tunnelapp 1.0 - Startup Error"
+                    "Application assets could not be extracted from the executable.\n\nPlease ensure the TunnelApp executable is intact and not corrupted.",
+                    "TunnelApp " + AppVersion + " - Startup Error"
                 );
                 return;
             }
@@ -394,7 +419,7 @@ namespace Tunnelapp
                 ShowError(
                     "Failed to bind local application port:\n\n" + (lastNetEx != null ? lastNetEx.Message : "Unknown error") +
                     "\n\nPlease ensure loopback networking (127.0.0.1) is permitted.",
-                    "Tunnelapp 1.0 - Network Error"
+                    "TunnelApp " + AppVersion + " - Network Error"
                 );
                 return;
             }
@@ -568,7 +593,7 @@ namespace Tunnelapp
             {
                 ShowWarning(
                     "Could not launch standalone desktop window (WebView2 Runtime not detected).\n\nPlease open: " + url + "\n\nDetails: " + ex.Message,
-                    "Tunnelapp 1.0 - Desktop Host Notice"
+                    "TunnelApp " + AppVersion + " - Desktop Host Notice"
                 );
             }
         }
@@ -669,7 +694,7 @@ namespace Tunnelapp
                 _dataDir = dataDir;
                 _configPath = Path.Combine(_dataDir, "window.cfg");
 
-                this.Text = "TunnelApp 1.0 - Geomechanical Tunnel Design & Classification";
+                this.Text = "TunnelApp " + Program.AppVersion + " - Geomechanical Tunnel Design & Classification";
                 this.BackColor = Color.FromArgb(2, 6, 23);
                 this.MinimumSize = new Size(880, 620);
                 this.StartPosition = FormStartPosition.CenterScreen;

@@ -88,6 +88,14 @@
 
 ## تصاویر محیط نرم‌افزار
 
+### پیش‌نمایش نسخه ویندوز و نسخه اندروید (`v1.0.0`)
+
+| نسخه دسکتاپ ویندوز (`Portable EXE`) | نسخه موبایل اندروید (`ARMv8 APK`) |
+| :---: | :---: |
+| <img src="./docs/images/windows-edition.png" alt="TunnelApp نسخه ویندوز" width="600" /> | <img src="./docs/images/android-edition.png" alt="TunnelApp نسخه اندروید" width="230" /> |
+
+### ماژول‌ها و نمودارهای مهندسی
+
 | بخش | پیش‌نمایش (نسخه انگلیسی نرم‌افزار) |
 | :--- | :--- |
 | **میز کار تعاملی مهندسی (Desktop Workbench)** | ![میز کار تعاملی](./docs/images/workbench-desktop.png) |
@@ -97,7 +105,7 @@
 | **نمودار سیستم نگهداری بارتون (Q-System Sfr)** | ![طرح سیستم نگهداری بارتون](./docs/images/support-barton.png) |
 | **مقایسه جامع بار سنگ و تنش جدار** | ![مقایسه بار سنگ](./docs/images/rockload-comparison.png) |
 | **سند رسمی A4 و نوار صدور گزارش (Word / PDF)** | ![گزارش رسمی A4](./docs/images/report-official-a4.png) |
-| **نمای لمسی نسخه موبایل اندروید** | <img src="./docs/images/mobile-android.png" alt="نسخه موبایل اندروید" width="320" /> |
+| **نمای زمان خودایستایی نسخه موبایل اندروید** | <img src="./docs/images/mobile-android.png" alt="نسخه موبایل اندروید" width="320" /> |
 
 ---
 

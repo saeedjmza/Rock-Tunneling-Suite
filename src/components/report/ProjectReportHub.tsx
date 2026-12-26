@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { AppLogo } from '../common/AppLogo';
+import { getVersionLabel } from '../../config/appLinks';
 import {
   FileText,
   Copy,
@@ -499,7 +500,7 @@ export const ProjectReportHub: React.FC<ProjectReportHubProps> = ({
     const h3Close = isMd ? '' : ' ]\n';
 
     let content = `${h1}${isFa ? 'گزارش جامع طبقه‌بندی، پایداری و طرح سیستم نگهداری تونل' : 'Comprehensive Tunnel Classification, Stability & Support Design Report'}
-${isFa ? 'مدیر طراحی: سعید جمالی زواره (دکترای مهندسی مکانیک سنگ - عضو هیئت علمی دانشگاه تربیت مدرس) | ورژن ۱.۰' : 'Design Director: Saeed Jamali Zavareh (Ph.D., Faculty Member, Tarbiat Modares University) | Version 1.0'}
+${isFa ? `مدیر طراحی: سعید جمالی زواره (دکترای مهندسی مکانیک سنگ - عضو هیئت علمی دانشگاه تربیت مدرس) | ${getVersionLabel(true, 'full')}` : `Design Director: Saeed Jamali Zavareh (Ph.D., Faculty Member, Tarbiat Modares University) | ${getVersionLabel(false, 'full')}`}
 ${isFa ? 'تاریخ صدور گزارش: ' : 'Date of Issue: '}${reportDateStr}
 ${isFa ? `عنوان پروژه: ${projectTitle || '____________________________________________________'}` : `Project Title: ${projectTitle || '____________________________________________________'}`}
 ${activeScenarioName ? `${isFa ? 'پروفایل / سناریوی فعال (*.STEMD): ' : 'Active Scenario / Profile (*.STEMD): '}${activeScenarioName}\n` : ''}${isMd ? '---' : '================================================================================\n'}
@@ -664,7 +665,7 @@ ${isFa ? '• فشار قائم بار سنگ (Pv = γ × Hp):' : '• Vertical 
 ${h2}${isFa ? '۶. شناسنامه مهندسی، طراح و تاییدیه پروژه (Engineering Credits & Sign-off)' : '6. Engineering Credits, Designer & Sign-off'}
 ${isFa ? `• طراح و محاسب پروژه: ${designerName || '---'}${designerTitle ? ` (${designerTitle})` : ''}` : `• Project Designer / Engineer: ${designerName || '---'}${designerTitle ? ` (${designerTitle})` : ''}`}
 ${isFa ? `• تأییدکننده و ناظر ژئوتکنیک: ${approverName || '---'}${approverTitle ? ` (${approverTitle})` : ''}` : `• Geotechnical Reviewer / Supervisor: ${approverName || '---'}${approverTitle ? ` (${approverTitle})` : ''}`}
-${isFa ? '• نام سامانه: طبقه‌بندی و طرح تونل بر اساس روابط تجربی (ورژن ۱.۰)' : '• Software: Tunnel Classification & Empirical Design System (v1.0)'}
+${isFa ? `• نام سامانه: طبقه‌بندی و طرح تونل بر اساس روابط تجربی (${getVersionLabel(true, 'full')})` : `• Software: Tunnel Classification & Empirical Design System (${getVersionLabel(false, 'short')})`}
 ${isFa ? '• توسعه‌دهنده نرم‌افزار و مدیر طراحی: سعید جمالی زواره (دکترای مهندسی مکانیک سنگ - عضو هیئت علمی دانشگاه تربیت مدرس)' : '• Software Developer & System Architect: Saeed Jamali Zavareh (Ph.D., Faculty Member, Tarbiat Modares University)'}
 ${isFa ? '• ماهیت روابط: کلیه محاسبات بر اساس روابط تجربی استاندارد بین‌المللی مهندسی سنگ (Bieniawski 1989, Barton 2002, Hoek 2002, Russo 1998, Franklin 1971, Weaver 1975, Terzaghi 1946, Cording 1971, Kirsch 1898) انجام پذیرفته است و به عنوان راهنمای مهندسی پایه و پیش‌طراحی پروژه تلقی می‌گردد.' : '• Empirical Foundation: All assessments are derived from standard international rock mechanics empirical correlations (Bieniawski 1989, Barton 2002, Hoek 2002, Russo 1998, Franklin 1971, Weaver 1975, Terzaghi 1946, Cording 1971, Kirsch 1898) and serve as preliminary engineering design guidance.'}
 `;
@@ -2530,8 +2531,8 @@ ${isFa ? '• ماهیت روابط: کلیه محاسبات بر اساس رو�
                 <UserCheck className="w-4 h-4 text-indigo-400 shrink-0" />
                 <span>
                   {isFa
-                    ? 'توسعه‌دهنده نرم‌افزار و مدیر طراحی سامانه: سعید جمالی زواره (دکترای مهندسی مکانیک سنگ - عضو هیئت علمی دانشگاه تربیت مدرس) | ورژن ۱.۰'
-                    : 'Software Developer & System Architect: Saeed Jamali Zavareh (Ph.D., Faculty Member, Tarbiat Modares University) | Version 1.0'}
+                    ? `توسعه‌دهنده نرم‌افزار و مدیر طراحی سامانه: سعید جمالی زواره (دکترای مهندسی مکانیک سنگ - عضو هیئت علمی دانشگاه تربیت مدرس) | ${getVersionLabel(true, 'full')}`
+                    : `Software Developer & System Architect: Saeed Jamali Zavareh (Ph.D., Faculty Member, Tarbiat Modares University) | ${getVersionLabel(false, 'full')}`}
                 </span>
               </div>
               <div className="flex items-center gap-2 font-mono text-[11px]">

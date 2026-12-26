@@ -1,4 +1,4 @@
-name: Build Windows EXE and Android APK
+name: Release Windows EXE and Android APK
 
 on:
   push:
@@ -6,11 +6,64 @@ on:
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optional version override (X.Y.Z, each digit 0-9). Leave blank to auto-bump (1.0.0 -> 1.0.9 -> 1.1.0).'
+        required: false
+        type: string
+
+permissions:
+  contents: read
 
 jobs:
+  prepare-version:
+    name: Compute Release Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.calc.outputs.version }}
+      tag: ${{ steps.calc.outputs.tag }}
+      version_code: ${{ steps.calc.outputs.version_code }}
+      assembly_version: ${{ steps.calc.outputs.assembly_version }}
+    steps:
+      - name: Checkout Full Git History & Tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Calculate Next Base-10 Version (0-9 per digit)
+        id: calc
+        env:
+          VERSION_OVERRIDE: ${{ inputs.version }}
+        run: |
+          git fetch --tags --force
+          if [ -n "$VERSION_OVERRIDE" ]; then
+            JSON=$(node scripts/version-utils.cjs next --override="$VERSION_OVERRIDE" --json)
+          else
+            JSON=$(git tag -l 'v[0-9].[0-9].[0-9]' | node scripts/version-utils.cjs next --tags-stdin --json)
+          fi
+          echo "Calculated release info: $JSON"
+          VERSION=$(node -e "console.log(JSON.parse(process.argv[1]).version)" "$JSON")
+          TAG=$(node -e "console.log(JSON.parse(process.argv[1]).tag)" "$JSON")
+          VERSION_CODE=$(node -e "console.log(JSON.parse(process.argv[1]).versionCode)" "$JSON")
+          ASM_VERSION=$(node -e "console.log(JSON.parse(process.argv[1]).assemblyVersion)" "$JSON")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "assembly_version=$ASM_VERSION" >> "$GITHUB_OUTPUT"
+
   build-windows:
-    name: Build Windows Desktop EXE
+    name: Build & Sign Windows Desktop EXE
     runs-on: windows-latest
+    needs: prepare-version
+    env:
+      APP_VERSION: ${{ needs.prepare-version.outputs.version }}
+      WIN_CERT_PFX_BASE64: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+      WIN_CERT_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -23,11 +76,18 @@ jobs:
       - name: Install Dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Build Web Application
-        run: npm run build
-
-      - name: Compile Native Standalone EXE
+      - name: Sync Version & Build Web Application
+        shell: pwsh
         run: |
+          node scripts/version-utils.cjs sync --version="${{ needs.prepare-version.outputs.version }}"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Compile Native Standalone EXE (with Version Metadata)
+        shell: pwsh
+        run: |
+          $version = "${{ needs.prepare-version.outputs.version }}"
           New-Item -ItemType Directory -Force -Path release | Out-Null
           if (-not (Test-Path "build\icon.ico") -and (Test-Path "public\favicon.ico")) {
             Copy-Item "public\favicon.ico" "build\icon.ico" -Force
@@ -36,21 +96,78 @@ jobs:
           if (-not (Test-Path $csc)) {
             $csc = "${env:SystemRoot}\Microsoft.NET\Framework\v4.0.30319\csc.exe"
           }
-          & $csc /target:winexe /win32icon:build\icon.ico /resource:build\app_assets.bundle,TunnelappAssets /resource:build\webview2.bundle,WebView2Bundle /out:release\Tunnelapp1.0.exe /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:scripts\webview2\Microsoft.Web.WebView2.Core.dll /r:scripts\webview2\Microsoft.Web.WebView2.WinForms.dll scripts\TunnelappLauncher.cs
+          $outExe = "release\Tunnelapp-v$version-Portable.exe"
+          & $csc /target:winexe /win32icon:build\icon.ico `
+            /resource:build\app_assets.bundle,TunnelappAssets `
+            /resource:build\webview2.bundle,WebView2Bundle `
+            "/out:$outExe" `
+            /r:System.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll `
+            /r:scripts\webview2\Microsoft.Web.WebView2.Core.dll `
+            /r:scripts\webview2\Microsoft.Web.WebView2.WinForms.dll `
+            build\AssemblyInfo.cs scripts\TunnelappLauncher.cs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item "release\Tunnelapp1.0.exe" "Tunnelapp1.0-Portable.exe" -Force
+          $fileVer = (Get-Item $outExe).VersionInfo.FileVersion
+          Write-Host "Compiled $outExe (FileVersion=$fileVer, AppVersion=$version)"
+
+      - name: Sign Windows EXE with Personal Code-Signing Certificate
+        shell: pwsh
+        run: |
+          $version = "${{ needs.prepare-version.outputs.version }}"
+          $outExe = "release\Tunnelapp-v$version-Portable.exe"
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CERT_PFX_BASE64)) {
+            Write-Host "::warning::WIN_CERT_PFX_BASE64 secret is not configured. Windows EXE will be uploaded unsigned."
+            exit 0
+          }
+          if ([string]::IsNullOrWhiteSpace($env:WIN_CERT_PASSWORD)) {
+            Write-Error "WIN_CERT_PASSWORD secret is required when WIN_CERT_PFX_BASE64 is set."
+            exit 1
+          }
+          $pfxPath = Join-Path $env:RUNNER_TEMP "codesign.pfx"
+          try {
+            $cleanB64 = $env:WIN_CERT_PFX_BASE64 -replace '\s+', ''
+            $pfxBytes = [Convert]::FromBase64String($cleanB64)
+            [IO.File]::WriteAllBytes($pfxPath, $pfxBytes)
+            $signtool = Get-ChildItem -Path "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter "signtool.exe" -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match "\\x64\\" } |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1 -ExpandProperty FullName
+            if (-not $signtool) {
+              throw "signtool.exe was not found on the runner."
+            }
+            & $signtool sign /f $pfxPath /p $env:WIN_CERT_PASSWORD /fd SHA256 /tr "http://timestamp.digicert.com" /td SHA256 /d "TunnelApp v$version" $outExe
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "::warning::DigiCert timestamp failed, retrying with Sectigo TSA..."
+              & $signtool sign /f $pfxPath /p $env:WIN_CERT_PASSWORD /fd SHA256 /tr "http://timestamp.sectigo.com" /td SHA256 /d "TunnelApp v$version" $outExe
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+            & $signtool verify /pa /all $outExe
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "::warning::Signature applied (self-signed certificates are expected not to chain to a public root CA)."
+              $global:LASTEXITCODE = 0
+            }
+            Write-Host "Successfully signed $outExe with personal Authenticode certificate."
+          } finally {
+            if (Test-Path $pfxPath) { Remove-Item $pfxPath -Force }
+          }
 
       - name: Upload Windows Standalone Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Tunnelapp1.0-Windows-EXE
-          path: |
-            release/Tunnelapp1.0.exe
-            Tunnelapp1.0-Portable.exe
+          name: windows-release
+          path: release/Tunnelapp-v${{ needs.prepare-version.outputs.version }}-Portable.exe
 
-  build-pwa-android:
-    name: Build Android APK & Web Dist
+  build-android:
+    name: Build & Sign Android APK
     runs-on: ubuntu-latest
+    needs: prepare-version
+    env:
+      APP_VERSION: ${{ needs.prepare-version.outputs.version }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ANDROID_SIGNING_KEY_PEM_BASE64: ${{ secrets.ANDROID_SIGNING_KEY_PEM_BASE64 }}
+      ANDROID_SIGNING_CERT_PEM_BASE64: ${{ secrets.ANDROID_SIGNING_CERT_PEM_BASE64 }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -60,15 +177,129 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install and Build Web Distribution & APK
+      - name: Install Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Sync Version & Build Web Distribution & APK
         run: |
-          npm install --no-audit --no-fund
+          node scripts/version-utils.cjs sync --version="${{ needs.prepare-version.outputs.version }}"
           npm run build
 
-      - name: Upload Web & Android Assets
+      - name: Sign Android APK with Personal Keystore (apksigner v1+v2+v3)
+        id: sign_apk
+        run: |
+          VERSION="${{ needs.prepare-version.outputs.version }}"
+          OUT_APK="release/Tunnelapp-v${VERSION}-armv8.apk"
+          cp "release/Tunnelapp1.0-armv8.apk" "$OUT_APK"
+
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            if [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ]; then
+              echo "::error::ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS are required when ANDROID_KEYSTORE_BASE64 is set."
+              exit 1
+            fi
+            KEY_PASS="${ANDROID_KEY_PASSWORD:-$ANDROID_KEYSTORE_PASSWORD}"
+            KS_PATH="$RUNNER_TEMP/release.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\n\r ' | base64 -d > "$KS_PATH"
+            KS_MAGIC=$(od -An -tx1 -N4 "$KS_PATH" | tr -d ' \n')
+            if [ "$KS_MAGIC" = "feedfeed" ]; then
+              KS_TYPE="JKS"
+            else
+              KS_TYPE="PKCS12"
+            fi
+
+            SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+            BUILD_TOOLS=$(ls -d "$SDK_ROOT"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -z "$BUILD_TOOLS" ] || [ ! -x "$BUILD_TOOLS/apksigner" ]; then
+              echo "::error::Android SDK build-tools (apksigner) not found at $SDK_ROOT/build-tools."
+              exit 1
+            fi
+
+            SIGNED_APK="release/Tunnelapp-v${VERSION}-armv8-signed.apk"
+            ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
+            # Remove prior META-INF signatures before zipalign + apksigner
+            cp "$OUT_APK" "$RUNNER_TEMP/unsigned.apk"
+            zip -q -d "$RUNNER_TEMP/unsigned.apk" "META-INF/*" || true
+            "$BUILD_TOOLS/zipalign" -p -f 4 "$RUNNER_TEMP/unsigned.apk" "$ALIGNED_APK"
+            "$BUILD_TOOLS/apksigner" sign \
+              --ks "$KS_PATH" \
+              --ks-type "$KS_TYPE" \
+              --ks-pass "pass:$ANDROID_KEYSTORE_PASSWORD" \
+              --ks-key-alias "$ANDROID_KEY_ALIAS" \
+              --key-pass "pass:$KEY_PASS" \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              --out "$SIGNED_APK" \
+              "$ALIGNED_APK"
+            mv "$SIGNED_APK" "$OUT_APK"
+            "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$OUT_APK"
+            echo "Successfully signed $OUT_APK with personal Android keystore (v1+v2+v3)."
+          elif [ -n "$ANDROID_SIGNING_KEY_PEM_BASE64" ] && [ -n "$ANDROID_SIGNING_CERT_PEM_BASE64" ]; then
+            echo "APK was signed with personal PEM certificate (v1+v2) via repack-apk.cjs."
+          else
+            echo "::warning::Personal Android signing secrets (ANDROID_KEYSTORE_BASE64 or ANDROID_SIGNING_KEY_PEM_BASE64) are not configured. Using local repository signing key."
+          fi
+
+      - name: Cleanup Temporary Keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.keystore" "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/unsigned.apk" "$RUNNER_TEMP/aligned.apk"
+
+      - name: Upload Android Release Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Tunnelapp1.0-Android-APK-and-Dist
+          name: android-release
           path: |
-            release/Tunnelapp1.0-armv8.apk
+            release/Tunnelapp-v${{ needs.prepare-version.outputs.version }}-armv8.apk
             dist/
+
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [ prepare-version, build-windows, build-android ]
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    steps:
+      - name: Download Windows Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: release-assets
+
+      - name: Download Android Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release
+          path: release-assets-android
+
+      - name: Prepare Release Assets & SHA-256 Checksums
+        run: |
+          set -euo pipefail
+          mkdir -p final-release
+          cp release-assets/*.exe final-release/
+          cp release-assets-android/release/*.apk final-release/
+          cd final-release
+          ls -lh
+          sha256sum *.exe *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create & Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare-version.outputs.tag }}
+          name: TunnelApp ${{ needs.prepare-version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+          body: |
+            ## TunnelApp ${{ needs.prepare-version.outputs.tag }}
+
+            - **Release Version:** `${{ needs.prepare-version.outputs.version }}`
+            - **Windows Executable:** `Tunnelapp-v${{ needs.prepare-version.outputs.version }}-Portable.exe` (FileVersion `${{ needs.prepare-version.outputs.assembly_version }}`)
+            - **Android APK (ARMv8 / arm64-v8a):** `Tunnelapp-v${{ needs.prepare-version.outputs.version }}-armv8.apk` (versionName `${{ needs.prepare-version.outputs.version }}`, versionCode `${{ needs.prepare-version.outputs.version_code }}`)
+            - **Checksums:** `SHA256SUMS.txt`
+          files: |
+            final-release/*.exe
+            final-release/*.apk
+            final-release/SHA256SUMS.txt

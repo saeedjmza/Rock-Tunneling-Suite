@@ -6,6 +6,7 @@
  */
 
 import { ProjectScenario, ProjectScenarioData, StemdFileEnvelope } from '../types';
+import { APP_VERSION } from '../config/appLinks';
 import { downloadTextFile } from './fileDownload';
 
 export const STEMD_FILE_EXTENSION = '.stemd';
@@ -453,7 +454,7 @@ export function createSingleScenarioEnvelope(scenario: ProjectScenario): StemdFi
   return {
     format: 'STEMD',
     version: '1.0',
-    app: 'Tunnel Empirical Method Design Suite v1.0',
+    app: `Tunnel Empirical Method Design Suite v${APP_VERSION}`,
     exportDate: new Date().toISOString(),
     type: 'single_scenario',
     activeScenarioId: scenario.id,
@@ -481,7 +482,7 @@ export function exportAllScenariosToStemd(scenarios: ProjectScenario[], activeId
   const envelope: StemdFileEnvelope = {
     format: 'STEMD',
     version: '1.0',
-    app: 'Tunnel Empirical Method Design Suite v1.0',
+    app: `Tunnel Empirical Method Design Suite v${APP_VERSION}`,
     exportDate: new Date().toISOString(),
     type: 'scenarios_collection',
     activeScenarioId: activeId || scenarios[0]?.id,

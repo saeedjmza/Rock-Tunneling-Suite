@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect, useRef, useState } from 'react';
+import { getVersionLabel } from '../../config/appLinks';
 import {
   Compass,
   FileText,
@@ -428,7 +429,7 @@ export const OfficialDocumentView: React.FC<OfficialDocumentViewProps> = ({
                       </span>
                       <span className="text-slate-300">•</span>
                       <span className="px-1.5 py-0.2 rounded bg-slate-100 border border-slate-300 text-slate-700 font-mono text-[10px]">
-                        {isFa ? 'ورژن ۱.۰' : 'v1.0'}
+                        {getVersionLabel(isFa, 'short')}
                       </span>
                     </div>
                   </div>

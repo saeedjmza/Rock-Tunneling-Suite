@@ -25,7 +25,7 @@ import {
 import { AppLogo } from '../common/AppLogo';
 import { WhatsAppIcon } from '../common/WhatsAppIcon';
 import { ProjectScenario } from '../../types';
-import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL } from '../../config/appLinks';
+import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL, APP_VERSION } from '../../config/appLinks';
 
 export interface AndroidMenuDrawerProps {
   isOpen: boolean;
@@ -109,7 +109,7 @@ export const AndroidMenuDrawer: React.FC<AndroidMenuDrawerProps> = ({
               <h3 className="text-sm font-bold text-slate-100 flex items-center gap-1.5 font-sans">
                 <span className="font-extrabold">TunnelApp</span>
                 <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-[10px] font-bold">
-                  v1.0
+                  v{APP_VERSION}
                 </span>
               </h3>
               <p className="text-[11px] text-slate-400">

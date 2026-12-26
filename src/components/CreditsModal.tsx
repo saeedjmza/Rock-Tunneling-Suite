@@ -11,7 +11,7 @@ import {
   Tag,
   Scale,
 } from 'lucide-react';
-import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL } from '../config/appLinks';
+import { APP_GITHUB_REPO_URL, APP_GITHUB_RELEASES_URL, APP_VERSION, getVersionLabel } from '../config/appLinks';
 
 interface CreditsModalProps {
   isOpen: boolean;
@@ -47,7 +47,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
                 <span className="break-words">{isFa ? 'مشخصات تولیدکنندگان و شناسنامه سامانه' : 'System Credits & Development Team'}</span>
                 <span className="inline-flex items-center gap-1 h-5 sm:h-6 px-2 rounded-full bg-amber-500/20 text-amber-300 font-mono text-[10px] sm:text-[11px] font-bold border border-amber-500/40 shrink-0">
                   <Tag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
-                  <span>{isFa ? 'ورژن ۱.۰' : 'Version 1.0'}</span>
+                  <span>{getVersionLabel(isFa, 'full')}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 h-5 sm:h-6 px-2 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[10px] sm:text-[11px] font-bold border border-sky-500/35 shrink-0">
                   <Scale className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-sky-400 shrink-0" />
@@ -76,7 +76,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
           <DeveloperProfileSection
             lang={lang}
             variant="full"
-            appVersion="1.0"
+            appVersion={APP_VERSION}
             github={{
               repoUrl: APP_GITHUB_REPO_URL,
               releasesUrl: APP_GITHUB_RELEASES_URL,
@@ -89,8 +89,8 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
               <Compass className="w-4 h-4 text-amber-400" />
               <span>
                 {isFa
-                  ? 'اهداف و دامنه محاسباتی نرم‌افزار (ورژن ۱.۰):'
-                  : 'Software Objectives & Theoretical Scope (Version 1.0):'}
+                  ? `اهداف و دامنه محاسباتی نرم‌افزار (${getVersionLabel(true, 'full')}):`
+                  : `Software Objectives & Theoretical Scope (${getVersionLabel(false, 'full')}):`}
               </span>
             </h4>
             <p className="text-slate-300 text-xs leading-relaxed">
@@ -184,8 +184,8 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({
         <div className="p-3 sm:p-4 border-t border-slate-800 bg-slate-950/70 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 shrink-0">
           <div className="text-[11px] text-slate-400 text-center sm:text-start leading-relaxed break-words">
             {isFa
-              ? 'مدیر طراحی: سعید جمالی زواره (دانشگاه تربیت مدرس) | نگارش ۱.۰ | مجوز Apache-2.0'
-              : 'Design Director: Saeed Jamali Zavareh (Tarbiat Modares University) | Version 1.0 | Apache-2.0 License'}
+              ? `مدیر طراحی: سعید جمالی زواره (دانشگاه تربیت مدرس) | نگارش ${getVersionLabel(true, 'full').replace('ورژن ', '')} | مجوز Apache-2.0`
+              : `Design Director: Saeed Jamali Zavareh (Tarbiat Modares University) | ${getVersionLabel(false, 'full')} | Apache-2.0 License`}
           </div>
           <button
             onClick={onClose}

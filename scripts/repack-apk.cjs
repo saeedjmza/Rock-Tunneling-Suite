@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
+const { getAppVersion, versionToAndroidCode } = require('./version-utils.cjs');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -497,6 +498,203 @@ function walkDistFiles(dir, baseDir = dir, list = []) {
   return list;
 }
 
+function adler32(buf, start = 0) {
+  let a = 1;
+  let b = 0;
+  const MOD = 65521;
+  for (let i = start; i < buf.length; i++) {
+    a = (a + buf[i]) % MOD;
+    b = (b + a) % MOD;
+  }
+  return ((b << 16) | a) >>> 0;
+}
+
+function replaceBufferAll(buf, searchBuf, replaceBuf) {
+  const out = Buffer.from(buf);
+  let count = 0;
+  let idx = 0;
+  while ((idx = out.indexOf(searchBuf, idx)) !== -1) {
+    replaceBuf.copy(out, idx);
+    idx += replaceBuf.length;
+    count++;
+  }
+  return { buf: out, count };
+}
+
+function patchAndroidPackageName(allEntriesMap, oldPkg = 'ir.faradid.tunnelapp', newPkg = 'ir.zavareh.tunnelapp') {
+  if (oldPkg.length !== newPkg.length) {
+    throw new Error(`In-place binary package rename requires equal length: "${oldPkg}" vs "${newPkg}"`);
+  }
+  const oldDot16 = Buffer.from(oldPkg, 'utf16le');
+  const newDot16 = Buffer.from(newPkg, 'utf16le');
+  const oldSlash8 = Buffer.from(oldPkg.replace(/\./g, '/'), 'utf8');
+  const newSlash8 = Buffer.from(newPkg.replace(/\./g, '/'), 'utf8');
+
+  let totalChanged = 0;
+
+  if (allEntriesMap.has('AndroidManifest.xml')) {
+    const res = replaceBufferAll(allEntriesMap.get('AndroidManifest.xml'), oldDot16, newDot16);
+    if (res.count > 0) {
+      allEntriesMap.set('AndroidManifest.xml', res.buf);
+      totalChanged += res.count;
+      console.log(`Patched AndroidManifest.xml package -> '${newPkg}' (${res.count} ref)`);
+    }
+  }
+
+  if (allEntriesMap.has('resources.arsc')) {
+    const res = replaceBufferAll(allEntriesMap.get('resources.arsc'), oldDot16, newDot16);
+    if (res.count > 0) {
+      allEntriesMap.set('resources.arsc', res.buf);
+      totalChanged += res.count;
+      console.log(`Patched resources.arsc package -> '${newPkg}' (${res.count} ref)`);
+    }
+  }
+
+  if (allEntriesMap.has('classes.dex')) {
+    const res = replaceBufferAll(allEntriesMap.get('classes.dex'), oldSlash8, newSlash8);
+    if (res.count > 0) {
+      const dex = res.buf;
+      // Recompute DEX SHA-1 signature (bytes 12..31 over bytes 32..end)
+      const sha1 = crypto.createHash('sha1').update(dex.subarray(32)).digest();
+      sha1.copy(dex, 12);
+      // Recompute DEX Adler-32 checksum (bytes 8..11 over bytes 12..end)
+      const chk = adler32(dex, 12);
+      dex.writeUInt32LE(chk, 8);
+      allEntriesMap.set('classes.dex', dex);
+      totalChanged += res.count;
+      console.log(`Patched classes.dex class descriptors -> '${newPkg.replace(/\./g, '/')}' (${res.count} refs, SHA-1 & Adler-32 updated)`);
+    }
+  }
+
+  if (totalChanged === 0) {
+    console.log(`Android package name already '${newPkg}'`);
+  }
+}
+
+function decodePemEnv(rawVal, b64Val) {
+  if (rawVal && rawVal.trim()) {
+    return rawVal.includes('\\n') ? rawVal.replace(/\\n/g, '\n') : rawVal;
+  }
+  if (b64Val && b64Val.trim()) {
+    return Buffer.from(b64Val.trim(), 'base64').toString('utf8');
+  }
+  return null;
+}
+
+function readAxmlString(buf, stringsBase, offset) {
+  const sOff = stringsBase + offset;
+  const charLen = buf.readUInt16LE(sOff);
+  return buf.subarray(sOff + 2, sOff + 2 + charLen * 2).toString('utf16le');
+}
+
+function encodeAxmlUtf16String(str) {
+  const data = Buffer.from(str, 'utf16le');
+  const out = Buffer.allocUnsafe(2 + data.length + 2);
+  out.writeUInt16LE(str.length, 0);
+  data.copy(out, 2);
+  out.writeUInt16LE(0, 2 + data.length);
+  return out;
+}
+
+function patchAndroidManifestVersion(manifestBuf, versionName, versionCode) {
+  const buf = Buffer.from(manifestBuf);
+  if (buf.length < 36 || buf.readUInt16LE(0) !== 0x0003) {
+    throw new Error('Unsupported AndroidManifest.xml binary header.');
+  }
+  const poolOff = 8;
+  const poolType = buf.readUInt16LE(poolOff);
+  if (poolType !== 0x0001) {
+    throw new Error('Unsupported AndroidManifest.xml string pool chunk.');
+  }
+  const poolHdr = buf.readUInt16LE(poolOff + 2);
+  const oldPoolSize = buf.readUInt32LE(poolOff + 4);
+  const strCount = buf.readUInt32LE(poolOff + 8);
+  const styleCount = buf.readUInt32LE(poolOff + 12);
+  const flags = buf.readUInt32LE(poolOff + 16);
+  const strStart = buf.readUInt32LE(poolOff + 20);
+  const stylesStart = buf.readUInt32LE(poolOff + 24);
+  const isUtf8 = (flags & 0x100) !== 0;
+
+  if (isUtf8 || styleCount > 0 || stylesStart !== 0) {
+    throw new Error('Unsupported UTF-8 or styled string pool in AndroidManifest.xml.');
+  }
+
+  const strings = [];
+  const stringsBase = poolOff + strStart;
+  for (let i = 0; i < strCount; i++) {
+    const relOff = buf.readUInt32LE(poolOff + poolHdr + i * 4);
+    strings.push(readAxmlString(buf, stringsBase, relOff));
+  }
+
+  let versionNameStrIdx = -1;
+  let patchedCode = false;
+  let pos = poolOff + oldPoolSize;
+  while (pos + 8 <= buf.length) {
+    const t = buf.readUInt16LE(pos);
+    const sz = buf.readUInt32LE(pos + 4);
+    if (sz <= 0) break;
+    if (t === 0x0102) {
+      const nameIdx = buf.readInt32LE(pos + 20);
+      if (strings[nameIdx] === 'manifest') {
+        const attrStart = buf.readUInt16LE(pos + 24);
+        const attrSize = buf.readUInt16LE(pos + 26);
+        const attrCount = buf.readUInt16LE(pos + 28);
+        for (let a = 0; a < attrCount; a++) {
+          const ao = pos + 16 + attrStart + a * attrSize;
+          const attrName = strings[buf.readInt32LE(ao + 4)];
+          if (attrName === 'versionCode') {
+            buf.writeUInt8(0x10, ao + 15);
+            buf.writeUInt32LE(versionCode >>> 0, ao + 16);
+            patchedCode = true;
+          } else if (attrName === 'versionName') {
+            const dt = buf.readUInt8(ao + 15);
+            if (dt === 0x03) {
+              versionNameStrIdx = buf.readUInt32LE(ao + 16);
+            }
+          }
+        }
+      }
+    }
+    pos += sz;
+  }
+
+  if (!patchedCode) {
+    console.warn('[Warn] Could not locate android:versionCode in AndroidManifest.xml');
+  }
+  if (versionNameStrIdx < 0 || versionNameStrIdx >= strings.length) {
+    console.warn('[Warn] Could not locate android:versionName in AndroidManifest.xml');
+    return buf;
+  }
+
+  strings[versionNameStrIdx] = versionName;
+
+  const encodedStrings = strings.map(encodeAxmlUtf16String);
+  const offsetsBuf = Buffer.allocUnsafe(strCount * 4);
+  let curOff = 0;
+  for (let i = 0; i < encodedStrings.length; i++) {
+    offsetsBuf.writeUInt32LE(curOff, i * 4);
+    curOff += encodedStrings[i].length;
+  }
+  let stringData = Buffer.concat(encodedStrings);
+  const padLen = (4 - (stringData.length % 4)) % 4;
+  if (padLen > 0) {
+    stringData = Buffer.concat([stringData, Buffer.alloc(padLen)]);
+  }
+  const newStrStart = poolHdr + offsetsBuf.length;
+  const newPoolSize = newStrStart + stringData.length;
+  const newPoolHeader = Buffer.allocUnsafe(poolHdr);
+  buf.copy(newPoolHeader, 0, poolOff, poolOff + poolHdr);
+  newPoolHeader.writeUInt32LE(newPoolSize, 4);
+  newPoolHeader.writeUInt32LE(newStrStart, 20);
+
+  const rest = buf.subarray(poolOff + oldPoolSize);
+  const fileHdr = Buffer.allocUnsafe(8);
+  buf.copy(fileHdr, 0, 0, 8);
+  const rebuilt = Buffer.concat([fileHdr, newPoolHeader, offsetsBuf, stringData, rest]);
+  rebuilt.writeUInt32LE(rebuilt.length, 4);
+  return rebuilt;
+}
+
 function main() {
   if (!fs.existsSync(DIST_DIR) || !fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     console.error(`[Error] dist folder not found at ${DIST_DIR}.`);
@@ -511,13 +709,27 @@ function main() {
     process.exit(1);
   }
 
-  if (!fs.existsSync(KEY_PEM_PATH) || !fs.existsSync(CERT_PEM_PATH)) {
-    console.error('[Error] Signing key/certificate missing in scripts/.');
+  const envKeyPem = decodePemEnv(process.env.ANDROID_SIGNING_KEY_PEM, process.env.ANDROID_SIGNING_KEY_PEM_BASE64);
+  const envCertPem = decodePemEnv(process.env.ANDROID_SIGNING_CERT_PEM, process.env.ANDROID_SIGNING_CERT_PEM_BASE64);
+  let keyPem;
+  let certPem;
+  let signingSource;
+
+  if (envKeyPem && envCertPem) {
+    keyPem = envKeyPem;
+    certPem = envCertPem;
+    signingSource = 'personal-env-secret';
+  } else if (fs.existsSync(KEY_PEM_PATH) && fs.existsSync(CERT_PEM_PATH)) {
+    keyPem = fs.readFileSync(KEY_PEM_PATH, 'utf8');
+    certPem = fs.readFileSync(CERT_PEM_PATH, 'utf8');
+    signingSource = 'local-scripts-pem';
+  } else {
+    console.error('[Error] Signing key/certificate missing (provide ANDROID_SIGNING_KEY_PEM_BASE64 + ANDROID_SIGNING_CERT_PEM_BASE64 or scripts/tunnelapp-signing-*.pem).');
     process.exit(1);
   }
 
-  const keyPem = fs.readFileSync(KEY_PEM_PATH, 'utf8');
-  const certPem = fs.readFileSync(CERT_PEM_PATH, 'utf8');
+  const appVersion = getAppVersion(ROOT_DIR);
+  const versionCode = versionToAndroidCode(appVersion);
 
   console.log('[1/6] Reading base native Android files from existing APK...');
   const baseZipBuf = fs.readFileSync(baseApkPath);
@@ -533,10 +745,20 @@ function main() {
   }
   console.log(`Retained ${retainedNames.length} native system files (${retainedNames.sort().join(', ')})`);
 
+  patchAndroidPackageName(allEntriesMap, 'ir.faradid.tunnelapp', 'ir.zavareh.tunnelapp');
+
+  if (allEntriesMap.has('AndroidManifest.xml')) {
+    allEntriesMap.set(
+      'AndroidManifest.xml',
+      patchAndroidManifestVersion(allEntriesMap.get('AndroidManifest.xml'), appVersion, versionCode)
+    );
+    console.log(`Patched AndroidManifest.xml -> versionName='${appVersion}', versionCode=${versionCode}`);
+  }
   if (allEntriesMap.has('resources.arsc')) {
     allEntriesMap.set('resources.arsc', patchResourcesArscAppName(allEntriesMap.get('resources.arsc'), 'TunnelApp'));
     console.log("Patched resources.arsc app_name -> 'TunnelApp'");
   }
+  console.log(`Signing key source: ${signingSource}`);
 
   for (const cand of [
     path.join(ROOT_DIR, 'public', 'pwa-192x192.png'),

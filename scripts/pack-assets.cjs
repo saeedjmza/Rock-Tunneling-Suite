@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const { execSync } = require('child_process');
+const { getAppVersion, writeAssemblyInfo } = require('./version-utils.cjs');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -259,6 +260,10 @@ function pack() {
     fs.existsSync(wv2CoreDll) &&
     fs.existsSync(wv2WinFormsDll);
 
+  const appVersion = getAppVersion(ROOT_DIR);
+  const assemblyInfoPath = writeAssemblyInfo(BUILD_DIR, appVersion);
+  console.log(`[Version] Synced build version: v${appVersion} (AssemblyInfo.cs updated)`);
+
   // Compile release/Tunnelapp1.0.exe + Tunnelapp1.0-Portable.exe directly when mcs is installed
   if (hasCommand('mcs')) {
     try {
@@ -277,9 +282,9 @@ function pack() {
         ? `-r:"${wv2CoreDll}" -r:"${wv2WinFormsDll}"`
         : '';
 
-      console.log('Compiling native standalone Windows Desktop EXE (WinForms + Embedded WebView2)...');
+      console.log(`Compiling native standalone Windows Desktop EXE v${appVersion} (WinForms + Embedded WebView2)...`);
       execSync(
-        `mcs -target:winexe ${iconParam} -resource:"${bundleFile}",TunnelappAssets ${wv2ResParam} -out:"${outExe}" -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll ${wv2Refs} "${csLauncher}"`,
+        `mcs -target:winexe ${iconParam} -resource:"${bundleFile}",TunnelappAssets ${wv2ResParam} -out:"${outExe}" -r:System.dll -r:System.Drawing.dll -r:System.Windows.Forms.dll ${wv2Refs} "${assemblyInfoPath}" "${csLauncher}"`,
         { stdio: 'inherit' }
       );
       fs.copyFileSync(outExe, portableExe);

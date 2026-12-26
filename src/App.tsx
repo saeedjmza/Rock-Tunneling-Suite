@@ -110,7 +110,7 @@ import {
   Info,
   Github,
 } from 'lucide-react';
-import { APP_GITHUB_REPO_URL } from './config/appLinks';
+import { APP_GITHUB_REPO_URL, APP_VERSION, getVersionLabel } from './config/appLinks';
 import {
   GroundwaterConditionKey,
   GROUNDWATER_CONDITIONS,
@@ -1954,7 +1954,7 @@ export default function App() {
               <DeveloperProfileSection
                 lang={lang}
                 variant="compact"
-                appVersion="1.0"
+                appVersion={APP_VERSION}
                 onOpenFullDetails={() => {
                   setIsAboutOpen(false);
                   setIsCreditsOpen(true);
@@ -2306,7 +2306,7 @@ export default function App() {
               </span>
               <span className="inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full bg-amber-500/10 text-amber-300 font-mono text-[11px] font-bold border border-amber-500/30 shrink-0">
                 <Tag className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>{isFa ? 'ورژن ۱.۰' : 'v1.0'}</span>
+                <span>{getVersionLabel(isFa, 'short')}</span>
               </span>
             </div>
 

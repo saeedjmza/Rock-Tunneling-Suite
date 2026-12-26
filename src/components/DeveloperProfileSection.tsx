@@ -229,7 +229,7 @@ const toPersianDigits = (input: string): string =>
 export const DeveloperProfileSection: React.FC<DeveloperProfileSectionProps> = ({
   lang = 'en',
   variant = 'full',
-  appVersion = '1.0',
+  appVersion = '1.0.0',
   developer: developerOverride,
   github: githubOverride,
   donations = DEFAULT_DONATION_LINKS,
