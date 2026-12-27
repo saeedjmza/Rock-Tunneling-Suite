@@ -596,7 +596,7 @@ function encodeAxmlUtf16String(str) {
   return out;
 }
 
-function patchAndroidManifestVersion(manifestBuf, versionName, versionCode) {
+function patchAndroidManifestVersion(manifestBuf, versionName, versionCode, targetSdkVersion = 34) {
   const buf = Buffer.from(manifestBuf);
   if (buf.length < 36 || buf.readUInt16LE(0) !== 0x0003) {
     throw new Error('Unsupported AndroidManifest.xml binary header.');
@@ -628,6 +628,7 @@ function patchAndroidManifestVersion(manifestBuf, versionName, versionCode) {
 
   let versionNameStrIdx = -1;
   let patchedCode = false;
+  let patchedTargetSdk = false;
   let pos = poolOff + oldPoolSize;
   while (pos + 8 <= buf.length) {
     const t = buf.readUInt16LE(pos);
@@ -635,10 +636,11 @@ function patchAndroidManifestVersion(manifestBuf, versionName, versionCode) {
     if (sz <= 0) break;
     if (t === 0x0102) {
       const nameIdx = buf.readInt32LE(pos + 20);
-      if (strings[nameIdx] === 'manifest') {
-        const attrStart = buf.readUInt16LE(pos + 24);
-        const attrSize = buf.readUInt16LE(pos + 26);
-        const attrCount = buf.readUInt16LE(pos + 28);
+      const elementName = strings[nameIdx];
+      const attrStart = buf.readUInt16LE(pos + 24);
+      const attrSize = buf.readUInt16LE(pos + 26);
+      const attrCount = buf.readUInt16LE(pos + 28);
+      if (elementName === 'manifest') {
         for (let a = 0; a < attrCount; a++) {
           const ao = pos + 16 + attrStart + a * attrSize;
           const attrName = strings[buf.readInt32LE(ao + 4)];
@@ -653,6 +655,16 @@ function patchAndroidManifestVersion(manifestBuf, versionName, versionCode) {
             }
           }
         }
+      } else if (elementName === 'uses-sdk') {
+        for (let a = 0; a < attrCount; a++) {
+          const ao = pos + 16 + attrStart + a * attrSize;
+          const attrName = strings[buf.readInt32LE(ao + 4)];
+          if (attrName === 'targetSdkVersion') {
+            buf.writeUInt8(0x10, ao + 15);
+            buf.writeUInt32LE(targetSdkVersion >>> 0, ao + 16);
+            patchedTargetSdk = true;
+          }
+        }
       }
     }
     pos += sz;
@@ -660,6 +672,9 @@ function patchAndroidManifestVersion(manifestBuf, versionName, versionCode) {
 
   if (!patchedCode) {
     console.warn('[Warn] Could not locate android:versionCode in AndroidManifest.xml');
+  }
+  if (!patchedTargetSdk) {
+    console.warn('[Warn] Could not locate android:targetSdkVersion in AndroidManifest.xml');
   }
   if (versionNameStrIdx < 0 || versionNameStrIdx >= strings.length) {
     console.warn('[Warn] Could not locate android:versionName in AndroidManifest.xml');
@@ -747,12 +762,13 @@ function main() {
 
   patchAndroidPackageName(allEntriesMap, 'ir.faradid.tunnelapp', 'ir.zavareh.tunnelapp');
 
+  const targetSdk = Math.max(34, parseInt(process.env.ANDROID_TARGET_SDK || '34', 10) || 34);
   if (allEntriesMap.has('AndroidManifest.xml')) {
     allEntriesMap.set(
       'AndroidManifest.xml',
-      patchAndroidManifestVersion(allEntriesMap.get('AndroidManifest.xml'), appVersion, versionCode)
+      patchAndroidManifestVersion(allEntriesMap.get('AndroidManifest.xml'), appVersion, versionCode, targetSdk)
     );
-    console.log(`Patched AndroidManifest.xml -> versionName='${appVersion}', versionCode=${versionCode}`);
+    console.log(`Patched AndroidManifest.xml -> versionName='${appVersion}', versionCode=${versionCode}, targetSdkVersion=${targetSdk}`);
   }
   if (allEntriesMap.has('resources.arsc')) {
     allEntriesMap.set('resources.arsc', patchResourcesArscAppName(allEntriesMap.get('resources.arsc'), 'TunnelApp'));
